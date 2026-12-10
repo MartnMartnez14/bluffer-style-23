@@ -103,7 +103,7 @@ class EstiloTest(Base):
         self.has_not("#d7ff3f", bloque)
 
     def test_version_de_assets(self):
-        self.has("style.css?v=11")
+        self.has("style.css?v=12")
         self.has("script.js?v=6")
 
     def test_javascript_de_copiar(self):
@@ -144,7 +144,7 @@ class MovimientoTest(Base):
         self.has("html {", CSS)
 
     def test_version_css_7(self):
-        self.has("style.css?v=11")
+        self.has("style.css?v=12")
 
 
 class ExtensionVisualTest(Base):
