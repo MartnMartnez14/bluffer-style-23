@@ -549,7 +549,8 @@ em {
     align-items: center;
     gap: 18px;
     margin: 0;
-    padding: 26px 0 8px;
+    /* Deja aire arriba para que la etiqueta no toque la portada. */
+    padding: 64px 0 8px;
     perspective: 1100px;
     isolation: isolate;
 }
@@ -720,7 +721,7 @@ em {
     }
 
     .book-visual {
-        padding-top: 34px;
+        padding-top: 64px;
     }
 }
 
@@ -731,6 +732,10 @@ em {
         transform: none;
         align-self: center;
         max-width: 90%;
+    }
+
+    .book-visual {
+        padding-top: 22px;
     }
 }
 
