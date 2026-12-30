@@ -209,10 +209,21 @@ class LibroTest(Base):
     def test_marca_de_publicacion_en_curso(self):
         self.has("Publicado en Amazon")
         self.has("Próximamente")
-        for plataforma in ("Apple Books (iTunes)", "Barnes &amp; Noble", "Kobo"):
+        for plataforma in ("Apple Books", "Barnes &amp; Noble", "Kobo"):
             self.has(plataforma)
+        self.has("Próximamente se sumarán Barnes &amp; Noble y Kobo")
+        self.has_not("Próximamente se sumarán Apple Books")
+        self.has_not("Apple Books (iTunes)")
         self.has_not("En publicación")
         self.has_not("El enlace de Amazon todavía no está disponible")
+
+    def test_apple_books_publicado(self):
+        """Apple Books ya está activo: botón chico junto a Wrixy y enlace en la letra chica."""
+        url = "https://books.apple.com/us/book/gnosticismo/id6848986619"
+        self.has(f'href="{url}" rel="noopener"')
+        self.assertGreaterEqual(HTML.count(url), 2)
+        bloque = HTML.split('id="libro"')[1].split("</section>")[0]
+        self.assertIn(url, bloque)
 
     def test_no_inventa_enlace_de_amazon(self):
         self.assertIn("https://www.amazon.es/dp/B0H4X4X14W", HTML)
