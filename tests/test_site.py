@@ -103,7 +103,7 @@ class EstiloTest(Base):
         self.has_not("#d7ff3f", bloque)
 
     def test_version_de_assets(self):
-        self.has("style.css?v=13")
+        self.has("style.css?v=14")
         self.has("script.js?v=6")
 
     def test_javascript_de_copiar(self):
@@ -144,7 +144,7 @@ class MovimientoTest(Base):
         self.has("html {", CSS)
 
     def test_version_css_7(self):
-        self.has("style.css?v=13")
+        self.has("style.css?v=14")
 
 
 class ExtensionVisualTest(Base):
@@ -221,6 +221,68 @@ class LibroTest(Base):
 
     def test_estilos_del_libro(self):
         for aguja in (".book-feature {", ".book-cover {", ".book-badge {", "--book: #ffc46b"):
+            self.has(aguja, CSS)
+
+
+class LibroSaludTest(Base):
+    """Libro 2 (salud, nutrición y tecnologías emergentes): sección nueva arriba de #libro."""
+
+    @property
+    def bloque(self):
+        return HTML.split('id="libro-salud"')[1].split("</section>")[0]
+
+    def test_seccion_antes_del_libro_gnosticismo(self):
+        self.has('id="libro-salud"')
+        self.assertLess(HTML.index('id="libro-salud"'), HTML.index('id="libro"'))
+        self.assertLess(HTML.index('id="libro"'), HTML.index('id="destacado"'))
+
+    def test_etiquetas_de_seccion_correlativas(self):
+        labels = re.findall(r'class="section-label">\s*(\d\d)\s*/', HTML)
+        self.assertEqual(labels, [f"{i:02d}" for i in range(1, len(labels) + 1)])
+        self.assertEqual(len(labels), 8, "con el libro nuevo quedan 8 etiquetas de sección")
+
+    def test_enlaces_de_amazon_reales(self):
+        for url in (
+            "https://www.amazon.es/dp/B0HYB63HBZ",
+            "https://www.amazon.es/dp/B0HYCVL8XG",
+            "https://www.amazon.com/dp/B0HYB63HBZ",
+            "https://www.amazon.com/dp/B0HYCVL8XG",
+        ):
+            self.has(f'href="{url}" rel="noopener"')
+        self.has_not("amzn.eu")
+        self.has_not("ASIN")
+        self.has_not("B0H4X4X14W", self.bloque)
+
+    def test_tres_opciones_de_lectura(self):
+        bloque = self.bloque
+        self.assertEqual(len(re.findall(r'class="reading-option"', bloque)), 3)
+        for texto in ("Digital", "Kindle+", "USD 4,99", "USD 19,99", "tapa blanda"):
+            self.assertTrue(texto in bloque, f"falta en el bloque de salud: {texto}")
+        for pagina in ("482 páginas", "288 en tapa blanda"):
+            self.assertTrue(pagina in bloque, f"falta la extensión en el bloque: {pagina}")
+
+    def test_portada_local_con_alt_y_dimensiones(self):
+        self.assertRegex(
+            HTML,
+            r'<img src="static/img/salud-portada\.jpg" alt="[^"]*Salud humana[^"]*"'
+            r' width="720" height="1152"[^>]*>',
+        )
+        portada = ROOT / "static" / "img" / "salud-portada.jpg"
+        self.assertTrue(portada.exists(), "falta la portada del libro de salud")
+        self.assertGreater(portada.stat().st_size, 20_000, "la portada parece vacía")
+
+    def test_publicado_en_amazon(self):
+        self.has("Publicado en Amazon", self.bloque)
+        self.has_not("Próximamente", self.bloque)
+        self.has_not("En publicación", self.bloque)
+
+    def test_tokens_y_estilos_propios(self):
+        oscuro = CSS.split(":root {")[1].split("}")[0]
+        claro = CSS.split(':root[data-theme="light"]')[1].split("}")[0]
+        for token in ("--salud:", "--salud-2:", "--salud-text:", "--on-salud:"):
+            self.assertTrue(token in oscuro, f"falta {token} en tema oscuro")
+            self.assertTrue(token in claro, f"falta {token} en tema claro")
+        for aguja in (".book-salud {", ".reading-options {", ".reading-option {", ".book-paper-cta {"):
             self.has(aguja, CSS)
 
 

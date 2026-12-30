@@ -15,6 +15,10 @@
     --book-2: #ff8fc0;
     --book-text: #ffc46b;
     --on-book: #1a130a;
+    --salud: #6fe3c2;
+    --salud-2: #5aa9ff;
+    --salud-text: #6fe3c2;
+    --on-salud: #06231d;
     --on-accent: #0b0c0a;
     --focus: #d7ff3f;
     --grain-opacity: 0.05;
@@ -43,6 +47,10 @@
     --book-2: #a8336f;
     --book-text: #8a5206;
     --on-book: #fff8ef;
+    --salud: #0f7a63;
+    --salud-2: #1d6fa8;
+    --salud-text: #0b6b57;
+    --on-salud: #f2fffb;
     --on-accent: #17121f;
     --focus: #4a2f8f;
     --grain-opacity: 0.03;
@@ -736,6 +744,102 @@ em {
 
     .book-visual {
         padding-top: 22px;
+    }
+}
+
+/* Libro 2: salud, nutrición y tecnologías emergentes — acento verde agua propio */
+
+.book-salud {
+    --book: var(--salud);
+    --book-2: var(--salud-2);
+    --book-text: var(--salud-text);
+    --on-book: var(--on-salud);
+}
+
+.book-salud .book-amazon-cta {
+    background: linear-gradient(125deg, var(--salud) 0%, #35b4e6 100%);
+    border-color: var(--salud);
+    box-shadow: 0 14px 34px -12px rgba(64, 196, 214, 0.55);
+}
+
+.book-salud .book-amazon-cta:hover,
+.book-salud .book-amazon-cta:focus-visible {
+    background: linear-gradient(125deg, #9bf2dc 0%, #6fd2f5 100%);
+    box-shadow: 0 18px 40px -12px rgba(64, 196, 214, 0.7);
+}
+
+.book-paper-cta {
+    background: color-mix(in srgb, var(--salud) 12%, transparent);
+    border-color: color-mix(in srgb, var(--salud) 68%, var(--line));
+    color: var(--salud-text);
+}
+
+.book-paper-cta:hover,
+.book-paper-cta:focus-visible {
+    color: var(--on-salud);
+    background: var(--salud);
+}
+
+/* Tres opciones de lectura: digital, Kindle+ y tapa blanda. */
+.reading-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 24px 0 18px;
+    padding: 0;
+    list-style: none;
+}
+
+.reading-option {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border: 1px solid color-mix(in srgb, var(--salud) 30%, var(--line));
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--salud) 5%, var(--surface));
+}
+
+.option-name {
+    min-height: 2.7em;
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.option-price {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--salud-text);
+}
+
+.option-detail {
+    flex: 1;
+    margin: 2px 0 10px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.reading-option .button {
+    flex: none;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+    .reading-option .button {
+        white-space: normal;
     }
 }
 
